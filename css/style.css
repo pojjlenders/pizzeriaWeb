@@ -1,2 +1,10 @@
-body { font-family: sans-serif; margin: 2rem; }
+body { font-family: sans-serif; max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
 h1 { color: #b5443a; }
+nav a { margin-right: 1.5rem; color: #b5443a; font-weight: bold; }
+ul { list-style: none; padding: 0; }
+li { display: flex; gap: 1rem; margin-bottom: 1rem; }
+li img { width: 100px; height: 100px; object-fit: cover; }
+li div { flex: 1; }
+li h3 { display: flex; justify-content: space-between; margin: 0 0 .5rem; }
+li p { margin: 0; }
+.prezzo { color: #b5443a; }
