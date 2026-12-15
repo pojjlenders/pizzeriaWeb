@@ -1,10 +1,134 @@
-body { font-family: sans-serif; max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
-h1 { color: #b5443a; }
-nav a { margin-right: 1.5rem; color: #b5443a; font-weight: bold; }
-ul { list-style: none; padding: 0; }
-li { display: flex; gap: 1rem; margin-bottom: 1rem; }
-li img { width: 100px; height: 100px; object-fit: cover; }
+:root {
+  --crema: #f7f0e3;
+  --carta: #fffdf8;
+  --testo: #2c2118;
+  --vino: #8a2c2c;
+  --oro: #c49a3c;
+  --blu: #1f4e9c;
+  --blu-scuro: #163a78;
+}
+
+* { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--crema);
+  color: var(--testo);
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.5;
+}
+
+/* Intestazione */
+header {
+  background: var(--vino);
+  color: #fff;
+  text-align: center;
+  padding: 2.5rem 1rem 2rem;
+  border-bottom: 4px solid var(--oro);
+}
+header h1 {
+  margin: 0;
+  font-size: 2.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff;
+}
+.sottotitolo {
+  margin: 0.4rem 0 0;
+  font-style: italic;
+  color: #f1d9a6;
+}
+
+/* Tasti delle categorie */
+.tabs {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  max-width: 44rem;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+}
+.tab {
+  flex: 1;
+  max-width: 10rem;
+  padding: 0.7rem 1rem;
+  font: inherit;
+  font-weight: bold;
+  color: var(--blu);
+  background: #fff;
+  border: 2px solid var(--blu);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.tab:hover { background: #e8eefb; }
+.tab.attivo {
+  background: var(--blu);
+  color: #fff;
+}
+.tab:focus-visible {
+  outline: 3px solid var(--oro);
+  outline-offset: 2px;
+}
+
+/* Categorie */
+#pizze, #dolci, #bevande {
+  max-width: 44rem;
+  margin: 0 auto 3rem;
+  padding: 0 1rem;
+  animation: comparsa 0.35s ease;
+}
+@keyframes comparsa {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+h2 {
+  text-align: center;
+  font-size: 1.7rem;
+  color: var(--vino);
+  margin: 0 0 1.5rem;
+}
+h2::after {
+  content: "";
+  display: block;
+  width: 4rem;
+  height: 3px;
+  margin: 0.5rem auto 0;
+  background: var(--oro);
+}
+
+/* Piatti */
+ul { list-style: none; padding: 0; margin: 0; }
+li {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  padding: 0.8rem;
+  background: var(--carta);
+  border-radius: 14px;
+  box-shadow: 0 2px 8px rgba(60, 40, 20, 0.12);
+}
+li img {
+  width: 96px;
+  height: 96px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 10px;
+}
 li div { flex: 1; }
-li h3 { display: flex; justify-content: space-between; margin: 0 0 .5rem; }
-li p { margin: 0; }
-.prezzo { color: #b5443a; }
+li h3 {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 0 0.3rem;
+  font-size: 1.15rem;
+}
+li p { margin: 0; color: #5a4a3a; }
+.prezzo { color: var(--vino); white-space: nowrap; }
+
+@media (max-width: 480px) {
+  header h1 { font-size: 1.8rem; }
+  li img { width: 72px; height: 72px; }
+}
