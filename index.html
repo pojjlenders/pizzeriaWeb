@@ -88,5 +88,23 @@
   </ul>
 </div>
 
+<script>
+  const tabs = document.querySelectorAll(".tab");
+
+  function mostra(id) {
+    tabs.forEach(function (t) {
+      const attivo = t.dataset.target === id;
+      t.classList.toggle("attivo", attivo);
+      document.getElementById(t.dataset.target).hidden = !attivo;
+    });
+  }
+
+  tabs.forEach(function (t) {
+    t.addEventListener("click", function () { mostra(t.dataset.target); });
+  });
+
+  mostra("pizze");
+  
+</script>
 </body>
 </html>
